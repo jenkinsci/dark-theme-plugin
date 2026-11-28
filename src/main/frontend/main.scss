@@ -102,9 +102,3 @@
 [data-theme=dark], .app-theme-picker__picker[data-theme=dark] {
   @include dark-mode;
 }
-
-@media (prefers-color-scheme: dark) {
-  [data-theme=dark-system], .app-theme-picker__picker[data-theme=dark-system] {
-    @include dark-mode;
-  }
-}

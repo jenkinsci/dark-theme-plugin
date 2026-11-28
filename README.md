@@ -16,13 +16,15 @@ This plugin provides the Dark theme for Jenkins.
 
 Search for 'Dark theme' in your Jenkins update center and install it.
 
-Then go to "Manage Jenkins" and click "Appearance", search for 'Themes' and select 'Dark (System)' or with the [configuration-as-code](https://github.com/jenkinsci/configuration-as-code-plugin) plugin:
+Then go to "Manage Jenkins" and click "Appearance", under 'Theme' select 'Dark' for dark mode (or both light and dark modes), or with the [configuration-as-code](https://github.com/jenkinsci/configuration-as-code-plugin) plugin:
 
 ```yaml
 appearance:
   themeManager:
     disableUserThemes: true
-    theme: "darkSystem" # use 'dark' for forcing the dark theme regardless of OS settings
+    theme:
+      light: "noOp"
+      dark: "dark"
 ```
 
 Users can configure the theme from their user profile page, see the [theme-manager documentation](https://github.com/jenkinsci/theme-manager-plugin#configuring-the-plugin),
