@@ -1,0 +1,95 @@
+[data-theme=dark], .app-theme-picker__picker[data-theme=dark] {
+  --background: oklch(from var(--white) 0.175 0.015 h);
+
+  /* Elevation */
+  --elevation-1-background: oklch(from var(--white) 0.205 0.016 h);
+  --elevation-2-background: oklch(from var(--white) 0.235 0.017 h);
+  --elevation-3-background: oklch(from var(--white) 0.25 0.018 h);
+  --elevation-4-background: oklch(from var(--white) 0.27 0.019 h);
+
+  --accent-color: oklch(65.13% 0.1987 265);
+
+  /* Text */
+  --text-color: var(--white);
+  --text-color-secondary: oklch(from var(--white) 0.7 0.03 h);
+
+  /* Tab bar */
+  --tabs-item-background--selected: oklch(from var(--text-color-secondary) l c h / 0.175);
+
+  /* Side panel */
+  --panel-border-color: color-mix(in oklch, var(--text-color-secondary) 15%, var(--background));
+
+  /* Plugin manager */
+  --plugin-manager-bg-color-already-upgraded: var(--dark-theme-bg-medium);
+
+  /* Default button */
+  --button-background: oklch(from var(--text-color-secondary) l c h / 0.075);
+  --button-background--hover: oklch(from var(--text-color-secondary) l c h / 0.125);
+  --button-background--active: oklch(from var(--text-color-secondary) l c h / 0.175);
+  --button-box-shadow--focus: oklch(from var(--text-color-secondary) l c h / 0.1);
+
+  /* Sidebar items, card items */
+  --item-background--hover: oklch(from var(--text-color-secondary) l c h / 0.1);
+  --item-background--active: oklch(from var(--text-color-secondary) l c h / 0.15);
+  --item-box-shadow--focus: oklch(from var(--text-color-secondary) l c h / 0.1);
+
+  /* Render native browser elements in dark mode */
+  color-scheme: dark;
+
+  /* Colors */
+  --blue: oklch(64.23% 0.3 252.93);
+  --light-blue: oklch(82.115% 0.3 252.93);
+  --dark-blue: oklch(32.115% 0.3 252.93);
+  --brown: oklch(63.14% 0.1 65.44);
+  --light-brown: oklch(81.57% 0.1 65.44);
+  --dark-brown: oklch(31.57% 0.1 65.44);
+  --cyan: oklch(80.37% 0.1296 232.62);
+  --light-cyan: oklch(90.185% 0.1296 232.62);
+  --dark-cyan: oklch(40.185% 0.1296 232.62);
+  --green: oklch(80.25% 0.2197 147.09);
+  --light-green: oklch(90.125% 0.2197 147.09);
+  --dark-green: oklch(40.125% 0.2197 147.09);
+  --indigo: oklch(57.48% 0.26 281.95);
+  --light-indigo: oklch(78.74% 0.26 281.95);
+  --dark-indigo: oklch(28.74% 0.26 281.95);
+  --orange: oklch(79.58% 0.1862 62.09);
+  --light-orange: oklch(89.79% 0.1862 62.09);
+  --dark-orange: oklch(39.79% 0.1862 62.09);
+  --pink: oklch(70.1% 0.25 13.88);
+  --light-pink: oklch(85.05% 0.25 13.88);
+  --dark-pink: oklch(35.05% 0.25 13.88);
+  --purple: oklch(62.75% 0.2634 311.52);
+  --light-purple: oklch(81.375% 0.2634 311.52);
+  --dark-purple: oklch(31.375% 0.2634 311.52);
+  --red: oklch(66.82% 0.2393 29.84);
+  --light-red: oklch(83.41% 0.2393 29.84);
+  --dark-red: oklch(33.41% 0.2393 29.84);
+  --yellow: oklch(90.35% 0.1872 95.31);
+  --light-yellow: oklch(95.175% 0.1872 95.31);
+  --dark-yellow: oklch(45.175% 0.1872 95.31);
+  --teal: oklch(73.05% 0.1217 216.13);
+  --light-teal: oklch(86.525% 0.1217 216.13);
+  --dark-teal: oklch(36.525% 0.1217 216.13);
+  --white: oklch(from var(--accent-color) 98% 0.015 h);
+
+  /* Backwards compatibility - Jenkins versions without elevation backgrounds */
+  --card-background: var(--elevation-2-background);
+  --table-background: var(--elevation-2-background);
+  --input-color: var(--elevation-2-background);
+  --overlay-surface-background: var(--elevation-3-background);
+  --dialog-background: var(--elevation-3-background);
+  --body-background-top: color-mix(in oklch, white 2%, var(--elevation-1-background));
+  --body-background-bottom: color-mix(in oklch, black 0.5%, var(--elevation-1-background));
+}
+
+[data-theme=dark] .app-page-frame__background::before,
+.app-theme-picker__picker[data-theme=dark] .app-page-frame__background::before {
+  --background: var(--body-background-bottom);
+
+  background-color: var(--body-background-bottom);
+}
+
+[data-theme=dark] .jenkins-bottom-app-bar__shadow:not(.jenkins-dialog *),
+.app-theme-picker__picker[data-theme=dark] .jenkins-bottom-app-bar__shadow:not(.jenkins-dialog *) {
+  --background: var(--body-background-bottom);
+}
