@@ -33,7 +33,7 @@ public abstract class AbstractThemeJCasCTest {
     void testConfig(JenkinsConfiguredWithCodeRule j) {
         ThemeManagerPageDecorator decorator = ThemeManagerPageDecorator.get();
 
-        ThemeManagerFactory theme = decorator.getTheme();
+        ThemeManagerFactory theme = decorator.findThemeFactory();
         assertNotNull(theme);
 
         assertThat(decorator.isDisableUserThemes(), is(true));
