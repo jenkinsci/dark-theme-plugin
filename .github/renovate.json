@@ -4,39 +4,5 @@
     "github>jenkinsci/renovate-config",
     "schedule:earlyMondays"
   ],
-  "automerge": true,
-  "packageRules": [
-    {
-      "matchDatasources": [
-        "npm"
-      ],
-      "addLabels": [
-        "javascript"
-      ]
-    }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/pom.xml/"
-      ],
-      "matchStrings": [
-        "<node.version>(?<currentValue>.*?)</node.version>"
-      ],
-      "depNameTemplate": "node",
-      "datasourceTemplate": "node-version"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/pom.xml/"
-      ],
-      "matchStrings": [
-        "<npm.version>(?<currentValue>.*?)</npm.version>"
-      ],
-      "depNameTemplate": "npm",
-      "datasourceTemplate": "npm"
-    }
-  ]
+  "automerge": true
 }
