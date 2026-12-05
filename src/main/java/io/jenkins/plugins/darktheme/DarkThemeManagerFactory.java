@@ -30,7 +30,8 @@ public class DarkThemeManagerFactory extends ThemeManagerFactory {
     }
 
     @Extension
-    @Symbol("dark")
+    // darkSystem is the symbol of the removed Dark (System) theme, JCasC reports it as obsolete
+    @Symbol({"dark", "darkSystem"})
     public static class DarkThemeManagerFactoryDescriptor extends ThemeManagerFactoryDescriptor {
 
         @NonNull

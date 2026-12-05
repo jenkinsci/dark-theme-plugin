@@ -27,6 +27,9 @@ appearance:
       dark: "dark"
 ```
 
+Existing instance settings using Dark (System) migrate to `noOp` for light mode and `dark` for dark mode.
+The legacy JCasC value `theme: "darkSystem"` loads as Dark for both modes; update it to the example above to follow the system setting.
+
 Users can configure the theme from their user profile page, see the [theme-manager documentation](https://github.com/jenkinsci/theme-manager-plugin#configuring-the-plugin),
 for more information.
 

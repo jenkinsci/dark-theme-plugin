@@ -1,0 +1,5 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<io.jenkins.plugins.thememanager.ThemeManagerPageDecorator plugin="theme-manager@369.v7cc1d6d0b_601">
+  <theme class="io.jenkins.plugins.darktheme.DarkThemeSystemManagerFactory" plugin="dark-theme@716.v54cf0b_ccc544"/>
+  <disableUserThemes>true</disableUserThemes>
+</io.jenkins.plugins.thememanager.ThemeManagerPageDecorator>
