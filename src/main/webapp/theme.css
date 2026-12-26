@@ -19,9 +19,6 @@
   /* Side panel */
   --panel-border-color: color-mix(in oklch, var(--text-color-secondary) 15%, var(--background));
 
-  /* Plugin manager */
-  --plugin-manager-bg-color-already-upgraded: var(--dark-theme-bg-medium);
-
   /* Default button */
   --button-background: oklch(from var(--text-color-secondary) l c h / 0.075);
   --button-background--hover: oklch(from var(--text-color-secondary) l c h / 0.125);
