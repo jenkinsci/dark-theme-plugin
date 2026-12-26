@@ -9,6 +9,11 @@
 
   --accent-color: oklch(65.13% 0.1987 265);
 
+  /* Legacy greys, still used by core for panes, bigtables and striped rows */
+  --very-light-grey: color-mix(in oklch, var(--text-color-secondary) 5%, var(--background));
+  --light-grey: color-mix(in oklch, var(--text-color-secondary) 10%, var(--background));
+  --medium-grey: color-mix(in oklch, var(--text-color-secondary) 30%, var(--background));
+
   /* Text */
   --text-color: var(--white);
   --text-color-secondary: oklch(from var(--white) 0.7 0.03 h);
