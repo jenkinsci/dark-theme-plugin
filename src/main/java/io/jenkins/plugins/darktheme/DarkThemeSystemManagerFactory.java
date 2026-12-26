@@ -1,59 +1,55 @@
 package io.jenkins.plugins.darktheme;
 
-import static io.jenkins.plugins.darktheme.DarkThemeManagerFactory.*;
-
-import edu.umd.cs.findbugs.annotations.NonNull;
-import hudson.Extension;
-import io.jenkins.plugins.thememanager.Theme;
+import hudson.ExtensionList;
+import hudson.init.InitMilestone;
+import hudson.init.Initializer;
 import io.jenkins.plugins.thememanager.ThemeManagerFactory;
 import io.jenkins.plugins.thememanager.ThemeManagerFactoryDescriptor;
-import org.jenkinsci.Symbol;
-import org.kohsuke.stapler.DataBoundConstructor;
+import io.jenkins.plugins.thememanager.ThemeManagerPageDecorator;
+import io.jenkins.plugins.thememanager.ThemeSelection;
+import java.util.logging.Logger;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 
-public class DarkThemeSystemManagerFactory extends ThemeManagerFactory {
+/**
+ * Dark (System) from earlier releases, kept so that settings saved with it still load.
+ *
+ * <p>Theme Manager now selects a separate light and dark theme, so this variant is no longer offered.
+ * It renders as Dark. At startup the instance setting is converted to no-op for light mode and
+ * Dark for dark mode.
+ *
+ * @deprecated select {@link DarkThemeManagerFactory} for dark mode
+ */
+@Deprecated
+@Restricted(NoExternalUse.class)
+public class DarkThemeSystemManagerFactory extends DarkThemeManagerFactory {
 
-    @DataBoundConstructor
-    public DarkThemeSystemManagerFactory() {}
+    private static final Logger LOGGER = Logger.getLogger(DarkThemeSystemManagerFactory.class.getName());
 
     @Override
-    public Theme getTheme() {
-        return Theme.builder()
-                .respectSystemAppearance()
-                .withProperty("ace-editor", "theme-dark", ACE_EDITOR_THEME)
-                .withProperty("entra-id", "theme-dark", ENTRA_ID_THEME)
-                .withProperty("bootstrap", "theme-dark", BOOTSTRAP_THEME)
-                .build();
+    public ThemeManagerFactoryDescriptor getDescriptor() {
+        return ExtensionList.lookupSingleton(DarkThemeManagerFactory.DarkThemeManagerFactoryDescriptor.class);
     }
 
-    @Extension
-    @Symbol("darkSystem")
-    public static class DarkThemeSystemManagerFactoryDescriptor extends ThemeManagerFactoryDescriptor {
-
-        @NonNull
-        @Override
-        public String getDisplayName() {
-            return "Dark (System)";
+    @Initializer(after = InitMilestone.SYSTEM_CONFIG_ADAPTED)
+    public static void migrate() {
+        ThemeManagerPageDecorator decorator = ThemeManagerPageDecorator.get();
+        ThemeSelection selection = decorator.getTheme();
+        ThemeManagerFactory light = selection.getLight();
+        ThemeManagerFactory dark = selection.getDark();
+        if (!(light instanceof DarkThemeSystemManagerFactory) && !(dark instanceof DarkThemeSystemManagerFactory)) {
+            return;
         }
-
-        @Override
-        public String getIconClassName() {
-            return "symbol-moon-outline plugin-ionicons-api";
-        }
-
-        @NonNull
-        @Override
-        public String getThemeId() {
-            return "dark";
-        }
-
-        @Override
-        public String getThemeKey() {
-            return "dark-system";
-        }
-
-        @Override
-        public boolean isNamespaced() {
-            return true;
-        }
+        decorator.setTheme(new ThemeSelection(
+                light instanceof DarkThemeSystemManagerFactory
+                        ? ThemeManagerFactoryDescriptor.all().stream()
+                                .filter(descriptor -> "none".equals(descriptor.getThemeKey()))
+                                .findFirst()
+                                .orElseThrow()
+                                .getInstance()
+                        : light,
+                dark instanceof DarkThemeSystemManagerFactory ? new DarkThemeManagerFactory() : dark));
+        decorator.save();
+        LOGGER.info("Replaced Dark (System) with no-op for light mode and Dark for dark mode");
     }
 }

@@ -1,2 +1,4 @@
 disableUserThemes: true
-theme: "dark"
+theme:
+  dark: "dark"
+  light: "dark"
